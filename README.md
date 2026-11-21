@@ -50,7 +50,8 @@ npm test
 - MENGUE NGA MBIDA Alain Joseph, matricule 2627i917, INGE 3 ISI
 GitHub : [github.com/Jonnorich](https://github.com/Jonnorich)
 
-- 
+- TIENTCHEU EMAKO CHRISTIAN HERVE, matricule 2627i925, INGE 3 ISI
+GitHub : [github.com/TECH1297](https//github.com/TECH1297)
 
 - 
 
