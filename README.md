@@ -20,7 +20,7 @@ npm install
 ## Lancer le projet
 
 ```bash
-npx vite ou `npm run dev`
+npx vite 
 ```
 puis ouvrir l'adresse affichée dans le terminal (par défaut `http://localhost:5173`).
 
