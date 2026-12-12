@@ -50,7 +50,8 @@ npm test
 - MENGUE NGA MBIDA Alain Joseph, matricule 2627i917, INGE 3 ISI
 GitHub : [github.com/Jonnorich](https://github.com/Jonnorich)
 
-- 
+- NGUEUTCHOUA MANIASSON manuel aurel , matricule 2425i128, INGE 3 ISI GitHub : [ github.com/ngueutchoua-manuel](https://github.com/ngueutchoua-manuel)
+
 
 - 
 
