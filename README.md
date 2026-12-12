@@ -36,7 +36,7 @@ npm test
 
 Plateforme-E-Sport-Jeu-de-Nim/
 ├── assets/
-│   ├── img/                      # logo Saint Jean Ingénieur, favicon, visuels
+│   ├── img/                      # logo Saint Jean Ingénieur
 │   └── sounds/                   # son de coup, victoire, alerte, fin de temps
 ├── css/
 │   ├── variables.css             # couleurs, dégradés, surcharge des variables --bs-*
