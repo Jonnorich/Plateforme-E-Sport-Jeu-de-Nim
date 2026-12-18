@@ -73,7 +73,9 @@ Plateforme-E-Sport-Jeu-de-Nim/
 │   ├── ui/                       # rendu et interactions
 │   │   ├── components/           # composants réutilisables (modale, toast, plateau…)
 │   │   ├── views/                # écrans : accueil, salon, partie, tournoi, stats
-│   │   └── bootstrap-ui.js       # initialisation des composants Bootstrap (toasts, modales)
+│   │   ├──bootstrap-ui.js       # initialisation ,
+|   |   └── fond.js              #rendu du background des batonnets
+  des composants Bootstrap (toasts, modales)
 │   └── utils/
 │       ├── id.js                 # génération d'identifiants
 │       ├── qr.js                 # QR code du code de salon
@@ -81,14 +83,14 @@ Plateforme-E-Sport-Jeu-de-Nim/
 │       ├── storage.js            # sauvegarde locale (sessionStorage / localStorage)
 │       └── fingerprint.js        # empreinte de sécurité par coup
 ├── tests/
-│   ├── rules.test.js             # (existe)
+│   ├── rules.test.js             #pour les regles de jeu
 │   └── game.test.js              # tests de la partie et du timer
-├── .gitignore                    # (existe) doit contenir node_modules/ et dist/
-├── index.html                    # (existe, modifié) page unique, liens CSS et Bootstrap
+├── .gitignore                    # contient node_modules/ et dist/
+├── index.html                    # page unique, liens CSS et Bootstrap
 ├── vite.config.js                # configuration de Vite
-├── package.json                  # (existe)
-├── package-lock.json             # (existe)
-└── README.md                     # (existe) lancement, auteurs, structure
+├── package.json                  # packatage, scripts, dépendances
+├── package-lock.json             #  verrouillage des versions des dépendances
+└── README.md                     # lancement, auteurs, structure
 
 ## Auteurs(NOM, Matricule, Classe/niveau,  Profil Github)
 
