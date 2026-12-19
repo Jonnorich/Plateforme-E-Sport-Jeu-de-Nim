@@ -1,7 +1,7 @@
 //Ce fichier contient une fonction exportee et 4 fontions internes
 
 //les constantes:
-const N_batonnets = 40; //nombre de batonnets visibles
+const N_batonnets = 50; //nombre de batonnets visibles
 const RAYON_SOURIS = 130; // distance en pixels a partie de laquelle la souris repousse un batonnet
 
 //fonction d'exportation avec initFond(canvas) qui est le point d'entree
