@@ -1,0 +1,181 @@
+body{
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 12px;
+    background: url(fond.jpg) no-repeat center center/cover;
+    background-attachment: fixed;
+    background-color: #070b14;
+    color: #e6f2ec;
+    font-family: Inter, Arial, sans-serif;
+}
+
+
+.cadre{
+    position: relative;
+    max-width: 1040px;
+    margin: auto;
+    padding: 18px 42px 46px 42px;
+    background-color: rgba(7, 20, 17, 0.97);
+    border: 1px solid #1f5c46;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(52, 201, 144, 0.25);
+}
+.coin{
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border: 0 solid #35c992;
+    filter: drop-shadow(0 0 5px #35c992);
+}
+.hg{ top: -6px; left: -6px; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 18px; }
+.hd{ top: -6px; right: -6px; border-top-width: 4px; border-right-width: 4px; border-top-right-radius: 18px; }
+.bg1{ bottom: -6px; left: -6px; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 18px; }
+.bd{ bottom: -6px; right: -6px; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 18px; }
+.encoche{
+    position: absolute;
+    left: 37%;
+    width: 26%;
+    height: 12px;
+    background-color: #0c2a20;
+    border: 1px solid #2c7a5c;
+}
+.haut{ top: -1px; border-top: none; border-radius: 0 0 18px 18px; }
+.bas{ bottom: -1px; border-bottom: none; border-radius: 18px 18px 0 0; }
+
+.barre{
+    padding: 10px 6px 14px 6px;
+    border-bottom: 1px solid #12352a;
+}
+.logo{
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+.nom-jeu{
+    font-size: 20px;
+    font-weight: 700;
+}
+.liens a{
+    color: #b7ccc3;
+    text-decoration: none;
+    margin-left: 34px;
+    font-size: 16px;
+}
+.liens a:hover{
+    color: #35c992;
+}
+
+h1{
+    font-size: 36px;
+    font-weight: 700;
+    margin: 22px 0 28px 0;
+}
+
+
+.menu{
+    list-style: none;
+    padding: 0 16px 0 0;
+    margin: 0;
+    height: 100%;
+    border-right: 2px solid #12352a;
+}
+.menu a{
+    display: block;
+    padding: 9px 12px;
+    color: #9fb8ae;
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 8px;
+}
+.menu a:hover{
+    color: #ffffff;
+}
+.menu a.actif{
+    background: linear-gradient(90deg, #146b4d, #0f4a37);
+    color: #ffffff;
+}
+
+
+.carte{
+    background-color: #0c201b;
+    border: 1px solid #1d4a3a;
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+.titre{
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.valeur{
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.mini{
+    width: 45%;
+    height: 50px;
+}
+.grande-carte{
+    margin-top: 20px;
+}
+#btn-agrandir{
+    background: none;
+    border: none;
+    color: #9fb8ae;
+    font-size: 20px;
+    line-height: 1;
+}
+
+#graphe{
+    width: 100%;
+    height: 260px;
+    display: block;
+}
+.grand #graphe{
+    height: 420px;
+}
+line{
+    stroke: #19382e;
+}
+polyline{
+    fill: none;
+    stroke: #7fe3bd;
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+}
+.axe-y{
+    height: 260px;
+    padding-right: 10px;
+    font-size: 12px;
+    color: #7f998f;
+    line-height: 1;
+}
+.grand .axe-y{
+    height: 420px;
+}
+.axe-x{
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7f998f;
+}
+
+/* pour les telephones */
+@media (max-width: 767px) {
+    .cadre{
+        padding: 18px 16px 30px 16px;
+    }
+    .nom-jeu{
+        display: none;
+    }
+    .liens a{
+        margin-left: 16px;
+        font-size: 14px;
+    }
+    .menu{
+        display: flex;
+        flex-wrap: wrap;
+        border-right: none;
+    }
+}

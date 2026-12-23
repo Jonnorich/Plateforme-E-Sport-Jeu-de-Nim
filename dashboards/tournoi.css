@@ -1,0 +1,121 @@
+.tournoi h1{
+    margin-bottom: 2px;
+}
+.sous-titre{
+    color: #7f998f;
+    margin-bottom: 18px;
+}
+
+.reglages{
+    margin-bottom: 18px;
+}
+.reglages select, .reglages button{
+    background-color: #0c201b;
+    color: #e6f2ec;
+    border: 1px solid #1d4a3a;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+.reglages button:hover{
+    border-color: #35c992;
+}
+
+
+.arbre{
+    gap: 32px;
+    overflow-x: auto;
+    padding: 0 4px 6px 4px;
+}
+.colonne{
+    flex: 1;
+    min-width: 135px;
+    display: flex;
+    flex-direction: column;
+}
+.nom-tour{
+    text-align: center;
+    font-size: 13px;
+    color: #7f998f;
+}
+.matchs{
+    flex: 1;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.case{
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 5px 0;
+}
+.match{
+    width: 100%;
+    background-color: #0c201b;
+    border: 1px solid #1d4a3a;
+    border-radius: 8px;
+    padding: 2px 8px;
+}
+.match.fini{
+    border-color: #35c992;
+    box-shadow: 0 0 9px rgba(53, 201, 146, 0.35);
+}
+.match.finale{
+    border-color: #7fe3bd;
+    box-shadow: 0 0 10px rgba(127, 227, 189, 0.45);
+}
+.joueur{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+.joueur:first-child{
+    border-bottom: 1px solid #19382e;
+}
+.joueur:hover{
+    color: #35c992;
+}
+.joueur.gagnant{
+    font-weight: 700;
+}
+.rond{
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background-color: #146b4d;
+    font-size: 11px;
+    text-align: center;
+    line-height: 19px;
+}
+
+
+.relie::after{
+    content: "";
+    position: absolute;
+    right: -16px;
+    width: 16px;
+    height: 50%;
+    border-right: 2px solid #2c7a5c;
+}
+.relie:nth-child(odd)::after{
+    top: 50%;
+    border-top: 2px solid #2c7a5c;
+}
+.relie:nth-child(even)::after{
+    bottom: 50%;
+    border-bottom: 2px solid #2c7a5c;
+}
+.arrive::before{
+    content: "";
+    position: absolute;
+    left: -16px;
+    width: 16px;
+    top: 50%;
+    border-top: 2px solid #2c7a5c;
+}
