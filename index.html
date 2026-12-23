@@ -89,8 +89,11 @@
               <hr class="my-4 separateur" />
 
               <p class="texte-doux mb-2">Rejoindre un salon avec un code</p>
-              <input type="text" class="form-control form-control-lg champ-code"
-                placeholder="Entrer un code de salon..." aria-label="Code du salon" />
+              <div class="d-flex gap-2">
+                <input id="champ-code" type="text" class="form-control form-control-lg champ-code" placeholder="Entrer un code..." aria-label="Code du salon" maxlength="6" />
+                <button id="btn-rejoindre" class="btn btn-gradient btn-lg fw-semibold" type="button">Rejoindre</button>
+                <p id="statut-rejoindre" class="texte-doux mt-2 mb-0"></p>
+              </div>
             </div>
           </section>
           <!--fin section du salon et identifiant-->
@@ -112,7 +115,7 @@
       <h1 class="fw-semibold mb-3 h3">Jeu</h1>
       <p class="texte-doux">Plateau de bâtonnets, joueur actif et chronomètre du tour.</p>
     </section>
-    <!--fin ue du jeu-->
+    <!--fin vue du jeu-->
 
     <!--vue du tournoi-->
     <section class="container py-5" data-vue="tournoi" hidden>

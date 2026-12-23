@@ -1,24 +1,24 @@
-// point d'entrée pour importer Bootstrap et le lancement de l'application
+// point d'entrée : Bootstrap, styles et lancement de l'application
 import 'bootstrap/dist/css/bootstrap.min.css';
 import * as bootstrap from 'bootstrap';
 import './ui/bootstrap-ui.js';
-import './../css/variables.css';
-import './../css/base.css';
-import './../css/components.css';
+import '../css/variables.css';
+import '../css/base.css';
+import '../css/components.css';
 
-// imports des modules
+// modules de l'application
 import { initFond } from './ui/fond.js';
 import { basculerSon, jouerClic } from './outils/sons.js';
 import { initRouter } from './router.js';
-import { creerSalon } from './network/salon.js';
+import { creerSalon, rejoindreSalon } from './network/salon.js';
 
-// fond pour les batonnets interactif
+// fond de bâtonnets interactif
 initFond(document.getElementById('fond'));
 
 // routeur : affiche la vue selon le hash de l'URL
 initRouter();
 
-// defilement des regles
+// défilement des règles : on duplique le texte pour une boucle continue
 const piste = document.querySelector('.defilement-piste');
 if (piste) {
   [...piste.children].forEach((paragraphe) => {
@@ -27,7 +27,6 @@ if (piste) {
     piste.appendChild(copie);
   });
 }
-// fin defilement des regles
 
 // bouton de mode sombre/clair
 const html = document.documentElement;
@@ -45,7 +44,6 @@ boutonMode.addEventListener('click', () => {
 });
 
 basculerMode(false);
-// fin bouton de mode sombre/clair
 
 // bouton son
 const boutonSon = document.getElementById('btn-son');
@@ -55,7 +53,6 @@ boutonSon.addEventListener('click', () => {
   const actif = basculerSon();
   iconeSon.className = actif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
 });
-// fin bouton son
 
 // bouton « Créer un salon » : ouvre le salon et affiche son code
 const boutonCreer = document.getElementById('btn-creer');
@@ -67,7 +64,10 @@ boutonCreer.addEventListener('click', async () => {
   codeSalon.textContent = 'Création du salon...';
 
   try {
-    const code = await creerSalon();
+    const code = await creerSalon((role, total) => {
+      // Affichage côté hôte : nombre de joueurs connectés
+      codeSalon.textContent = `Joueurs connectés : ${total}. Dernier arrivé : ${role}.`;
+    });
     libelleCode.textContent = code;
     codeSalon.textContent = 'Partagez ce code avec votre adversaire.';
   } catch (erreur) {
@@ -77,12 +77,39 @@ boutonCreer.addEventListener('click', async () => {
     boutonCreer.disabled = false;
   }
 });
-// fin bouton « Créer un salon »
 
-// bip sur chaque bouton
-document.querySelectorAll('button').forEach((button) => {
-  button.addEventListener('click', () => {
+// bouton « Rejoindre » : se connecte au salon dont le code est saisi
+const champCode = document.getElementById('champ-code');
+const boutonRejoindre = document.getElementById('btn-rejoindre');
+const statutRejoindre = document.getElementById('statut-rejoindre');
+
+boutonRejoindre.addEventListener('click', async () => {
+  const code = champCode.value.trim();
+
+  if (code.length !== 6) {
+    statutRejoindre.textContent = 'Le code doit contenir 6 caractères.';
+    return;
+  }
+
+  boutonRejoindre.disabled = true;
+  statutRejoindre.textContent = 'Connexion au salon...';
+
+  try {
+    await rejoindreSalon(code, (role) => {
+      // Affichage côté joueur : le rôle reçu de l'hôte
+      statutRejoindre.textContent = `Connecté. Vous êtes ${role}.`;
+    });
+  } catch (erreur) {
+    console.error(erreur);
+    statutRejoindre.textContent = erreur.message;
+  } finally {
+    boutonRejoindre.disabled = false;
+  }
+});
+
+// petit bip sur chaque bouton
+document.querySelectorAll('button').forEach((bouton) => {
+  bouton.addEventListener('click', () => {
     jouerClic();
   });
 });
-// fin bip sur chaque bouton
