@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background: #0b1020;
+    font-family: 'Poppins', sans-serif;
+    color: #e5e7eb;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+    padding-bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#fond {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    overflow: auto;
+}
+
+/*ici, c'est le style pour la barre de navigation*/
+.navbar {
+    background-color: rgba(10, 16, 32, 0.55) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar-brand,
+.navbar,
+.nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navabar-brand {
+    color: #ffffff !important;
+}
+
+/*style pour le bouton*/
+.btn-simple {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-simple:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/*style page d'acceuil*/
+.accueil {
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+    min-height: calc(100vh - 58px);
+}
+
+.col-info {
+    display: flex;
+    align-items: center;
+}
+
+/*style pour faire defiler le texte*/
+.defilement {
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.defilement-piste {
+    animation: defiler 40s linear infinite;
+}
+
+.defilement:hover .defilement-piste {
+    animation-play-state: paused;
+}
+
+.defilement-piste p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 0 1.5rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.defilement-piste strong {
+    color: #22d3ee;
+}
+
+@keyframes defiler {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/*style de la section de droite*/
+.carte {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    background: rgba(30, 33, 42, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9.5%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.texte-doux {
+    color: rgba(226, 232, 240, 0.85);
+}
+
+.peer-id {
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #22d3ee;
+    text-shadow: 0 0 18px gba(34, 211, 238, 0.45);
+}
+
+.separateur {
+    border-color: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+}
+
+/*style de la balise input pour le mode sombre*/
+.champ-code {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.champ-code::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+.champ-code:focus {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 0.2rem rgba(224, 45, 13, 0.25);
+}
+
+/*style du bouton creer un salon*/
+.btn.btn-gradient {
+    background-color: #22d3ee;
+    background-image: linear-gradient(90deg, #22d3ee, #3b82f6);
+    color: #0b1220;
+    border: 0;
+    border-radius: 10px;
+}
+
+.btn.btn-gradient:hover,
+.btn.btn-gradient:focus {
+    background-image: linear-gradient(90deg, #22d3ee, #3b82f6);
+    color: #0b1220;
+    filter: brightness(1.05);
+}
+
+/*style mode clair*/
+[data-bs-theme="light"] body {
+    background: #e8f1f8;
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-bs-theme="light"] .navbar .nav-link:hover,
+[data-bs-theme="light"] .navbar .nav-link.active,
+[data-bs-theme="light"] .navbar-brand:hover {
+    color: #0f172a !important;
+}
+
+[data-bs-theme="light"] .btn-simple:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-bs-theme="light"] .defilement-piste p {
+    color: #334155;
+    text-shadow: none;
+}
+
+[data-bs-theme="light"] .texte-doux {
+    color: #475569;
+}
+
+[data-bs-theme="light"] .carte {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 50px rgba(14, 165, 233, 0.12);
+}
+
+[data-bs-theme="light"] .peer-id {
+    color: #0ea5e9;
+    text-shadow: none;
+}
+
+[data-bs-theme="light"] .separateur {
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-bs-theme="light"] .champ-code {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #0f172a;
+}
+
+[data-bs-theme="light"] .champ-code::placeholder {
+    color: #94a3b8;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.peer-id {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .defilement-piste {
+        animation: none;
+    }
+
+    .defilement {
+        overflow-y: auto;
+    }
+}

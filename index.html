@@ -1,11 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plateforme E-Sport : Jeu de Nim</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plateforme E-Sport Jeu de Nim : jeu P2P en temps reel dans le navigateur" />
+  <title>Plateforme E-Sport : Jeu de Nim</title>
+  <link href="./css/components.css" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" style="border-radius:50%" href="./assets/images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" />
 </head>
-<body>
-    <h1>Plateforme E-Sport : Jeu de Nim</h1>
+
+<body class="">
+  <canvas id="fond" aria-hidden="true"></canvas>
+
+  <header class=" sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-nowrap me-lg-4" href="#/">
+          <img src="./assets/images/logo.jpg" alt="" width="50" height="50" class="rounded" />
+          Jeu de Nim
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Afficher le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center flex-lg-nowrap">
+            <li class="nav-item"><a class="nav-link text-nowrap active" href="#/">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link text-nowrap" href="#/salon">Salon</a></li>
+            <li class="nav-item"><a class="nav-link text-nowrap" href="#/jeu">Jeu</a></li>
+            <li class="nav-item"><a class="nav-link text-nowrap" href="#/tournoi">Tournoi</a></li>
+            <li class="nav-item"><a class="nav-link text-nowrap" href="#/tableau-de-bord">Tableau de bord</a></li>
+            <li class="nav-item"><a class="nav-link text-nowrap" href="#/replay">Replay</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-1 ms-lg-3 mt-2 mt-lg-0">
+            <button id="mode" class="btn-simple" type="button" aria-label="Passer en mode clair">
+              <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+            <button id="btn-son" class="btn-simple" type="button" aria-label="Activer ou couper le son">
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- vue pour l'accueil -->
+    <!--section texte explicatifs du jeu-->
+    <section data-vue="accueil" class="accueil">
+      <div class="container-fluid px-lg-5">
+        <div class="row g-4 align-items-center">
+          <aside class="col-lg-6 col-info">
+            <div class="defilement" aria-label="Règles du jeu de Nim">
+              <div class="defilement-piste">
+                <p>Deux joueurs s'affrontent au jeu de Nim : à tour de rôle, ils retirent des bâtonnets d'un plateau
+                  composé de plusieurs lignes.</p>
+                <p>Chaque partie commence sur un plateau imprévisible, de 3 à 5 lignes, et le mode de départ est tiré au
+                  sort.</p>
+                <p><strong>MBOUTMAN</strong> : celui qui prend le dernier bâtonnet perd.</p>
+                <p><strong>DONMAN</strong> : celui qui prend le dernier bâtonnet gagne.</p>
+                <p>Chaque joueur dispose de 15 secondes par coup. Ce délai est configurable par l'hôte, et si le temps
+                  expire, un bâtonnet est retiré automatiquement.</p>
+                <p>Un joker par partie permet d'inverser le mode de jeu. L'adversaire est immédiatement prévenu.</p>
+                <p>En cas de déconnexion, la partie est mise en pause pendant 15 secondes. Sans retour du joueur,
+                  l'autre est déclaré vainqueur par forfait.</p>
+                <p>Chaque joueur démarre avec 1 200 points : +5 pour une victoire, -5 pour une défaite.</p>
+              </div>
+            </div>
+          </aside>
+          <!--fin section texte explicatifs du jeu-->
+
+          <!--section du salon et identifiant-->
+          <section class="col-lg-6 col-accueil">
+            <div class="carte text-center">
+              <p class="texte-doux mb-1">Code du salon</p>
+              <h1 id="peer-id" class="peer-id mb-4">Nim#8a7b9c</h1>
+
+              <button id="btn-creer" class="btn btn-gradient btn-lg w-100 fw-semibold" type="button">Créer un
+                salon</button>
+              <p id="code-salon" class="texte-doux mt-3 mb-0"></p>
+
+              <hr class="my-4 separateur" />
+
+              <p class="texte-doux mb-2">Rejoindre un salon avec un code</p>
+              <div class="d-flex gap-2">
+                <input id="champ-code" type="text" class="form-control form-control-lg champ-code" placeholder="Entrer un code..." aria-label="Code du salon" maxlength="6" />
+                <button id="btn-rejoindre" class="btn btn-gradient btn-lg fw-semibold" type="button">Rejoindre</button>
+                <p id="statut-rejoindre" class="texte-doux mt-2 mb-0"></p>
+              </div>
+            </div>
+          </section>
+          <!--fin section du salon et identifiant-->
+
+        </div>
+      </div>
+    </section>
+    <!--fin vue pour l'accueil -->
+
+    <!--vue du salon-->
+    <section class="container py-5" data-vue="salon" hidden>
+      <h1 class="fw-semibold mb-3 h3">Salon</h1>
+      <p class="text-doux">Code du salon, joueurs connectés et configuration de l'hôte.</p>
+    </section>
+    <!--fin vue du salon-->
+
+    <!--vue du jeu-->
+    <section class="container py-5" data-vue="jeu" hidden>
+      <h1 class="fw-semibold mb-3 h3">Jeu</h1>
+      <p class="texte-doux">Plateau de bâtonnets, joueur actif et chronomètre du tour.</p>
+    </section>
+    <!--fin vue du jeu-->
+
+    <!--vue du tournoi-->
+    <section class="container py-5" data-vue="tournoi" hidden>
+      <h1 class="fw-semibold">Tournoi</h1>
+      <p class="texte-doux">Arbre des affrontements : quarts de finale, demi-finale et finale.</p>
+    </section>
+    <!--fin vue du tournoi-->
+
+    <!--vue du tableau de bord-->
+    <section data-vue="tableau-de-bord" class="container py-5" hidden>
+      <h1 class="h3 fw-semibold mb-3">Tableau de bord</h1>
+      <p class="texte-doux">Taux de victoire, vitesse moyenne de décision et évolution du score.</p>
+    </section>
+    <!--fin vue du tableau de bord-->
+
+    <!--vue du replay-->
+    <section data-vue="replay" class="container py-5" hidden>
+      <h1 class="h3 fw-semibold mb-3">Replay</h1>
+      <p class="texte-doux">Chargement d'une partie exportée (.json ou .csv) et révision coup par coup.</p>
+    </section>
+    <!--fin vue du replay-->
+
+
+
+  </main>
+
+  <footer>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 text-center">
+          <p>&copy; 2026 Jeu de Nim. Tous droits réservés.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>

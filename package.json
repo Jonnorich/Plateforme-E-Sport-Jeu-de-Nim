@@ -1,19 +1,21 @@
 {
-  "name" : "Plateforme-E-Sport-Jeu-de-Nim",
-  "version" : "1.0.0" ,
-  "description" : "Plateforme E-Sport Jeu P2P : jeu de Nim en temps reel dans le navigateurt" ,
-  "private" : true,
-  "types" : "module",
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "plateforme-e-sport-jeu-de-nim",
+  "version": "1.0.0",
+  "description": "Plateforme E-Sport Jeu P2P : jeu de Nim en temps reel dans le navigateur",
+  "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test" : "node --test tests/"
+    "test": "node --test tests/"
   },
-
   "devDependencies": {
     "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "peerjs": "^1.5.5"
   }
 }
-
-
