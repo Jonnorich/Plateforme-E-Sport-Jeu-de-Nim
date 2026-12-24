@@ -5,6 +5,8 @@ export function initpartie(){
     const form =document.getElementById("form-salon");
     const $ = (s)=> vue.querySelector(s);
     let partie, temps, choix, horloge,finAlerte;
+    let monJoueur = null;
+    const estMonTour=()=>!partie.gagnant && (monJoueur === null || partie.joueur === monJoueur);
     
     const readrules = ()=>({
         mode: form.elements.mode.value,
@@ -56,13 +58,13 @@ export function initpartie(){
         $(".message").textContent = partie.gagnant ? `Le joueur ${partie.gagnant} gagne!`:"";
         $(".pill").textContent = "Player" + partie.joueur;
         $(".modem").textContent = partie.mode;
-        $("#retirer").disabled= !!partie.gagnant || choix.pris.size ===0;
-        $("#joker").hidden = !jokerdisponible(partie);
+        $("#retirer").disabled= !estMonTour || choix.pris.size ===0;
+        $("#joker").hidden =!estMonTour() || !jokerdisponible(partie);
         dessinerTemps();
     }
     $("#board").addEventListener("click",(e)=>{
         const stick = e.target.closest(".stick");
-        if (!stick || partie.gagnant)return;
+        if (!stick || !estMonTour())return;
         const l = Number(stick.dataset.l),i = Number(stick.dataset.i);
         if(choix.ligne !==l)choix ={ligne:l , pris:new Set()};
         if(choix.pris.has(i)) choix.pris.delete(i);
@@ -70,6 +72,7 @@ export function initpartie(){
         dessiner();
     });
     $("#retirer").addEventListener("click",()=>{
+        if(!estMonTour())return;
         const rapide = partie.regles.temps - temps<2;
         if(!retirer(partie, choix.ligne, choix.pris.size))return
         if(rapide){
@@ -79,7 +82,8 @@ export function initpartie(){
         }
         nouveauTour();
     })
-$("#joker").addEventListener("click",()=>{if (utiliserjoker(partie)) dessiner();});
+$("#joker").addEventListener("click",()=>{if (!estMonTour())return;
+    if(utiliserjoker(partie)) dessiner();});
 $("#rejouer").addEventListener("click",demarrer);
 //afficher la valeur mais a cote des curseurs respectivement
 form.addEventListener("submit",(e)=>{
