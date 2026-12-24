@@ -23,9 +23,9 @@ initFond(document.getElementById('fond'));
 
 // routeur : affiche la vue selon le hash de l'URL
 initRouter();
-initPartie();
+initpartie();
 //ouverture de la config du salon
-const boutonDesigner = document.getElementById('btn-designer');
+const boutonDesigner = document.getElementById('btn-design');
 boutonDesigner.addEventListener('click',()=>{location.hash = '#/salon';});
 
 // défilement des règles : on duplique le texte pour une boucle continue
@@ -79,7 +79,7 @@ boutonCreer.addEventListener('click', async () => {
       codeSalon.textContent = `Joueurs connectés : ${total}. Dernier arrivé : ${role}.`;
       //liste des joueurs online
       const ligne =document.createElement('li');
-      ligne.innerHTML = 'Player ${total +1} (${role}) <span> online </span>';
+      ligne.innerHTML = `Player ${total +1} (${role}) <span> online </span>'`;
       document.getElementById('liste-joueurs').appendChild(ligne);
 
     });

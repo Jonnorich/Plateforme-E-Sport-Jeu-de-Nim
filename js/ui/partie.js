@@ -3,11 +3,11 @@ import{nouvellepartie, retirer,utiliserjoker,jokerdisponible}from "../core/jeu.j
 export function initpartie(){
     const vue = document.querySelector('[data-vue="jeu"]');
     const form =document.getElementById("form-salon");
-    const $ = (s)=> vue.querySelector(S);
+    const $ = (s)=> vue.querySelector(s);
     let partie, temps, choix, horloge,finAlerte;
     
     const readrules = ()=>({
-        mode: form.lements.mode.value,
+        mode: form.elements.mode.value,
         batonnets:Number(form.elements.batonnets.value),
         maxRetrait:Number(form.elements.maxRetrait.value),
         temps:Number(form.elements.temps.value),
@@ -32,7 +32,7 @@ export function initpartie(){
         if(vue.hidden || partie.gagnant)return;//pause quand on sort du jeu
         temps--;
         if(temps<=0){
-            retirer(partie,partie.lignes.findindex((n)=>n>0),1);
+            retirer(partie,partie.lignes.findIndex((n)=>n>0),1);
             return nouveauTour();
         }
         dessinerTemps();
@@ -45,14 +45,14 @@ export function initpartie(){
     function dessiner(){
         $("#board").innerHTML = partie.lignes.map((total, l)=>`
         <div class="rangee">${Array.from({length: total},(_,i)=>`
-        <button type="button" class="stick${choix.ligne===l && choix.pris.has(i)?"selected" : ""}"
+        <button type="button" class="stick${choix.ligne === l && choix.pris.has(i) ? " selected" : ""}"
         data-l="${l}" data-i="${i}" aria-label="Ligne ${l+1}, batonnet ${i+1}">
-        <img src"./assets/images/stick.png" alt="">
+        <img src="./assets/images/stick.png" alt="">
         </button>`).join("")}
         </div>
         `).join("");
-        vue.queryselectorAll(".mboutman").forEach((b)=>
-        b.classList.toggle("active",b.databaset.mode=== partie.mode  ));
+        vue.querySelectorAll(".mboutman").forEach((b)=>
+        b.classList.toggle("active",b.dataset.mode=== partie.mode  ));
         $(".message").textContent = partie.gagnant ? `Le joueur ${partie.gagnant} gagne!`:"";
         $(".pill").textContent = "Player" + partie.joueur;
         $(".modem").textContent = partie.mode;
@@ -60,18 +60,18 @@ export function initpartie(){
         $("#joker").hidden = !jokerdisponible(partie);
         dessinerTemps();
     }
-    $("#board").addEEventListener("click",(e)=>{
+    $("#board").addEventListener("click",(e)=>{
         const stick = e.target.closest(".stick");
         if (!stick || partie.gagnant)return;
-        const l = Number(stick.datast.l),i = Number(stick.dataset.i);
-        if(choix.ligne !==1)choix ={ligne:l , pris:new Set()};
-        if(choix.prix.has(i)) choix.pris.delete(i);
+        const l = Number(stick.dataset.l),i = Number(stick.dataset.i);
+        if(choix.ligne !==l)choix ={ligne:l , pris:new Set()};
+        if(choix.pris.has(i)) choix.pris.delete(i);
         else if (choix.pris.size < partie.regles.maxRetrait) choix.pris.add(i);
         dessiner();
     });
     $("#retirer").addEventListener("click",()=>{
         const rapide = partie.regles.temps - temps<2;
-        if(!retirer(partie, choix.ligne, choix.pris.siwe))return
+        if(!retirer(partie, choix.ligne, choix.pris.size))return
         if(rapide){
             $(".alert").hidden = false;
             clearTimeout(finAlerte);
@@ -82,7 +82,7 @@ export function initpartie(){
 $("#joker").addEventListener("click",()=>{if (utiliserjoker(partie)) dessiner();});
 $("#rejouer").addEventListener("click",demarrer);
 //afficher la valeur mais a cote des curseurs respectivement
-form.addEvenListener("submit",(e)=>{
+form.addEventListener("submit",(e)=>{
     e.preventDefault();
     demarrer();
     location.hash = "#/jeu";

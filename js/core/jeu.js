@@ -1,5 +1,5 @@
 //implementation des regles
-export function nouvellepartie(regle){
+export function nouvellepartie(regles){
     const n =regles.batonnets < 10 ? 3: regles.batonnets < 18 ? 4:5;
     const lignes = Array(n).fill(0);
     for(let i = 0; i<regles.batonnets; i++) lignes[i%n]++;
@@ -19,7 +19,7 @@ export function utiliserjoker(p){
 export function retirer (p, ligne,nombre){
     if(p.gagnant||nombre<1||nombre > p.regles.maxRetrait || nombre > p.lignes[ligne])return false;
     p.lignes[ligne]-=nombre;
-    if(restant(p)===0){
+    if(restants(p)===0){
         //gagnant selon mbout ou Don
         p.gagnant = p.mode ==="Mboutman" ? 3- p.joueur : p.joueur;
     
