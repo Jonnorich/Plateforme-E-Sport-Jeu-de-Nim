@@ -6,7 +6,7 @@ export function initpartie(){
     const $ = (s)=> vue.querySelector(s);
     let partie, temps, choix, horloge,finAlerte;
     let monJoueur = null;
-    const estMonTour=()=>!partie.gagnant && (monJoueur === null || partie.joueur === monJoueur);
+    const estMonTour=()=>!!partie.gagnant && !partie.gagnant &&(monJoueur === null || partie.joueur === monJoueur);
     
     const readrules = ()=>({
         mode: form.elements.mode.value,
@@ -58,7 +58,7 @@ export function initpartie(){
         $(".message").textContent = partie.gagnant ? `Le joueur ${partie.gagnant} gagne!`:"";
         $(".pill").textContent = "Player" + partie.joueur;
         $(".modem").textContent = partie.mode;
-        $("#retirer").disabled= !estMonTour || choix.pris.size ===0;
+        $("#retirer").disabled= !estMonTour() || choix.pris.size ===0;
         $("#joker").hidden =!estMonTour() || !jokerdisponible(partie);
         dessinerTemps();
     }
@@ -84,7 +84,7 @@ export function initpartie(){
     })
 $("#joker").addEventListener("click",()=>{if (!estMonTour())return;
     if(utiliserjoker(partie)) dessiner();});
-$("#rejouer").addEventListener("click",demarrer);
+$("#rejouer")?.addEventListener("click",demarrer);
 //afficher la valeur mais a cote des curseurs respectivement
 form.addEventListener("submit",(e)=>{
     e.preventDefault();
