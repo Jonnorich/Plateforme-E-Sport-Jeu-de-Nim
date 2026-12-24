@@ -1,0 +1,85 @@
+body:has([data-vue="salon"]:not([hidden]))::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+    linear-gradient(rgba(5,10,22,0.25), rgba(5,10,22,0.45)),
+    url("../assets/images/imagrc.jpg") center /cover no-repeat;
+    pointer-events:none;
+
+}
+
+.ecran-salon[hidden]{
+    display:none;
+}
+.ecran-salon:not([hidden]){
+    min-height:calc(100vh - 140px);
+    width:100%;
+    padding:28px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+}
+.cadre-salon{
+    position:relative;
+    width:min(820px,64vw);
+    max-width:100%; margin:auto; padding: 22px 24px;  color:#eaf6ff;
+    background:rgba(9,17,30,.828);border:1px solid rgba(9,17,30,0.28);border-radius:16px;
+    backdrop-filter:blur(2px);
+
+}
+.bloc{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(160,200,230,.3); border-radius:12px; padding:14px ;
+}
+.code-s{text-align:center; margin-bottom:14px;}
+.code-s strong{
+    font-size:2rem;
+    color:#5fd8ff;
+    letter-spacing:2px;
+}
+.grille-salon{
+    display:grid;
+    grid-template-columns:1fr 1fr; 
+    gap:14px;
+}
+.joueurs{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+.joueurs li{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+}
+.joueurs span{color:#5ee08a;}
+.bloc label{
+    display:block;
+    margin-top:10px;
+    font-size:.9rem;
+}
+.bloc .form-range{display:block;}
+.lancer{
+    width:100%;
+    margin-top:14px;
+    padding:10px;
+    border:0;
+    border-radius:10px;
+    background:#5fe6ff;
+    color:#06131f;
+    font-weight:600;
+    box-shadow:0 0 14px rgba(95,230,255,.7);
+}
+@media (max-width:640px) {
+    .grille-salon{
+        grid-template-columns:1fr;
+    }
+}
+body:has([data-vue="salon"]:not([hidden]))main{height:auto;max-height:none;overflow:visible;}
+body:has([data-vue="salon"]:not([hidden])){height:auto;min-height:100vh;overflow-y:auto;}
+body:has([data-vue="salon"]:not([hidden]))main{flex:0 0 auto;}
+
+

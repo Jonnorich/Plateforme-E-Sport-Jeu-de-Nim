@@ -5,6 +5,12 @@ import './ui/bootstrap-ui.js';
 import '../css/variables.css';
 import '../css/base.css';
 import '../css/components.css';
+//css pour interface jeu
+import '../css/game.css';
+import '../css/ecransalon.css';
+import {initpartie} from './ui/partie.js';
+
+
 
 // modules de l'application
 import { initFond } from './ui/fond.js';
@@ -17,6 +23,10 @@ initFond(document.getElementById('fond'));
 
 // routeur : affiche la vue selon le hash de l'URL
 initRouter();
+initPartie();
+//ouverture de la config du salon
+const boutonDesigner = document.getElementById('btn-designer');
+boutonDesigner.addEventListener('click',()=>{location.hash = '#/salon';});
 
 // défilement des règles : on duplique le texte pour une boucle continue
 const piste = document.querySelector('.defilement-piste');
@@ -62,13 +72,20 @@ const libelleCode = document.getElementById('peer-id');
 boutonCreer.addEventListener('click', async () => {
   boutonCreer.disabled = true;
   codeSalon.textContent = 'Création du salon...';
-
+  
   try {
     const code = await creerSalon((role, total) => {
       // Affichage côté hôte : nombre de joueurs connectés
       codeSalon.textContent = `Joueurs connectés : ${total}. Dernier arrivé : ${role}.`;
+      //liste des joueurs online
+      const ligne =document.createElement('li');
+      ligne.innerHTML = 'Player ${total +1} (${role}) <span> online </span>';
+      document.getElementById('liste-joueurs').appendChild(ligne);
+
     });
     libelleCode.textContent = code;
+    document.getElementById('salon-code').textContent = code;
+    boutonDesigner.hidden = false;
     codeSalon.textContent = 'Partagez ce code avec votre adversaire.';
   } catch (erreur) {
     console.error(erreur);

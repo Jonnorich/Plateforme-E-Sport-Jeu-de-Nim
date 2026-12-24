@@ -85,7 +85,7 @@
               <button id="btn-creer" class="btn btn-gradient btn-lg w-100 fw-semibold" type="button">Créer un
                 salon</button>
               <p id="code-salon" class="texte-doux mt-3 mb-0"></p>
-
+              <button id="btn-design" class="btn btn-gradient btn-lg fw-semibold" type="button">Designer le plateau</button>
               <hr class="my-4 separateur" />
 
               <p class="texte-doux mb-2">Rejoindre un salon avec un code</p>
@@ -104,16 +104,86 @@
     <!--fin vue pour l'accueil -->
 
     <!--vue du salon-->
-    <section class="container py-5" data-vue="salon" hidden>
-      <h1 class="fw-semibold mb-3 h3">Salon</h1>
-      <p class="text-doux">Code du salon, joueurs connectés et configuration de l'hôte.</p>
-    </section>
+    <section class="ecran-salon" data-vue="salon" hidden>
+      <div class="cadre-salon">
+        
+        <div class="bloc code-s">
+          <div>Code du salon: </div>
+        <strong id="salon-code">----</strong>
+        </div>
+        <div class="grille-salon">
+          <div class="bloc">
+           <h2 class="h6">Joueurs connectes</h2>
+           <ul id="liste-joueurs" class="joueurs"><li>Player 1 (hote) <span>online</span></li> </ul> 
+          </div>
+          <form id="form-salon" class="bloc">
+            <h2 class="h6">Configurations</h2>
+            <label for="choix-mode">Mode</label>
+            <select id="choix-mode" class="formselect form-select-sm" name="mode">
+              <option value="mboutman">MBOUTMAN</option>
+              <option value="donman">DONMAN</option>
+            </select>
+            <label for="batonnets">Nombre de sticks:<b data-valeur="batonnets">16 </b></label>
+            <input class="form-range" type="range" id="batonnets" name="batonnets" min="6" max="30" value="16">
+            
+            <label for="maxRetrait">maximum a retirer:<b data-valeur="maxRetrait">3 </b></label>
+            <input class="form-range" type="range" id="maxRetrait" name="maxRetrait" min="1" max="10" value="3">
+            <label for="temps">Temps par tour:<b data-valeur="temps">15 </b>s</label>
+            <input class="form-range" type="range" id="temps" name="temps" min="5" max="60" value="15">
+            <label for="joker">joker:<b data-valeur="joker">1 </b></label>
+            <input class="form-range" type="range" id="joker" name="joker" min="0" max="1" value="1">
+            <label for="seuil">activation du joker:<b data-valeur="seuil">30 </b>%</label>
+            <input class="form-range" type="range" id="seuil" name="seuil" min="10" max="60" value="30">
+            <label for="pause">Pause si deconnexion:<b data-valeur="pause">15 </b>s</label>
+            <input class="form-range" type="range" id="seuil" name="pause" min="5" max="60" value="15">
+            <button class="lancer" type="submit">Debuter</button>
+          </form>
+        </div>
+      </div>
+    
+  </section>
     <!--fin vue du salon-->
 
     <!--vue du jeu-->
-    <section class="container py-5" data-vue="jeu" hidden>
-      <h1 class="fw-semibold mb-3 h3">Jeu</h1>
-      <p class="texte-doux">Plateau de bâtonnets, joueur actif et chronomètre du tour.</p>
+    <section class="ecran-jeu" data-vue="jeu" hidden>
+      <div class="frame2">
+    <div class="frame">
+        
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        
+
+        <div class="buttons">
+          <button type="button" class="mboutman" data-mode="Donman">Donman</button>
+          <button type="button" class="mboutman" data-mode="Mboutman">||| Mboutman</button>
+        </div>
+        <p class="message" aria-live="polite"></p>
+        
+        <div id="board"></div>
+        <div class="buttons2">
+          <button type="button" id="retirer" class="retirer">Retirer</button>
+          <button type="button" id="joker" class="joker" hidden>joker</button>
+          <button type="button" id="rejouer" class="retiere">joker</button>
+        </div>
+
+        <aside class="side">
+          <div class="timer-box">
+            <span class="timerl">LIVE TURN</span>
+           <span id="timer" class="timer">00:00</span>
+          </div>
+          <div class="pill">Player1</div>
+          <button typer="button" class="modem">I-Mboutman</button>
+        </aside>
+        <div class="alert" hidden>
+          <img class="warning-p"src="./assets/images/warning.webp" alt="warning">
+          
+          <button type="button-c">×</button>
+        </div>
+    
+      </div>
+   </div>
     </section>
     <!--fin vue du jeu-->
 
