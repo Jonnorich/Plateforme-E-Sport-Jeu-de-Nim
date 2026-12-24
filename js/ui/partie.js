@@ -6,7 +6,7 @@ export function initpartie(){
     const $ = (s)=> vue.querySelector(s);
     let partie, temps, choix, horloge,finAlerte;
     let monJoueur = null;
-    const estMonTour=()=>!!partie.gagnant && !partie.gagnant &&(monJoueur === null || partie.joueur === monJoueur);
+    const estMonTour = () => !!partie && !partie.gagnant && (monJoueur === null || partie.joueur === monJoueur);
     
     const readrules = ()=>({
         mode: form.elements.mode.value,
