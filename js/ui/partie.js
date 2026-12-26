@@ -1,5 +1,6 @@
 //Configuration du salon et ecran de jeu
 import{nouvellepartie, retirer,utiliserjoker,jokerdisponible}from "../core/jeu.js";
+import { diffuseretat, ecouterEtat } from "../network/salon.js";
 export function initpartie(){
     const vue = document.querySelector('[data-vue="jeu"]');
     const form =document.getElementById("form-salon");
@@ -18,11 +19,30 @@ export function initpartie(){
         pause:Number(form.elements.pause.value),
         
     });
+    function definirjoueur(num){
+        monJoueur=num;//rappel 1 c'est l'hote, 2 adversaire, 0 spectateur, null local
+        if(partie) dessiner();
+    }
+    ecouterEtat((etat)=>{
+        partie ={
+            ...etat,
+            lignes:[...etat.lignes],
+            jokers:{...etat.jokers},
+        };
+        //je redirige directement l'adversaire/spectateur sur l'ecran de jeu
+        if(location.hash !=="#/jeu")location.hash = "#/jeu";
+        //relancer le chrono localement
+        clearInterval(horloge);
+        horloge = setInterval(tic,1000);
+        nouveauTour();
+    });
     function demarrer(){
         partie=nouvellepartie(readrules());
         $(".alert").hidden=true;
         clearInterval(horloge);
         horloge = setInterval(tic,1000);
+        //partager le plateau actualiser
+        diffuseretat(partie);
         nouveauTour();
     }
     function nouveauTour(){
@@ -31,11 +51,18 @@ export function initpartie(){
         dessiner();
     }
     function tic(){
-        if(vue.hidden || partie.gagnant)return;//pause quand on sort du jeu
+        if(vue.hidden || !partie || partie.gagnant)return;//pause quand on sort du jeu
         temps--;
         if(temps<=0){
-            retirer(partie,partie.lignes.findIndex((n)=>n>0),1);
-            return nouveauTour();
+            //Seul le joueur qui joue peut retirer
+            if(estMonTour()){
+                    partie.joueur = 3 - partie.joueur;//here i fixed the problem about automatic widraw of stick
+                    diffuseretat(partie);
+                      return nouveauTour();
+            }
+            //on bloque en attendant la mise a jour
+            temps =0;
+           
         }
         dessinerTemps();
     }
@@ -55,7 +82,7 @@ export function initpartie(){
         `).join("");
         vue.querySelectorAll(".mboutman").forEach((b)=>
         b.classList.toggle("active",b.dataset.mode=== partie.mode  ));
-        $(".message").textContent = partie.gagnant ? `Le joueur ${partie.gagnant} gagne!`:"";
+        $(".message").textContent = partie.gagnant ? `Le joueur ${partie.gagnant} gagne (${partie.mode})!`: estMonTour()?"A vous de jouer":"Tour de l'adversaire";
         $(".pill").textContent = "Player" + partie.joueur;
         $(".modem").textContent = partie.mode;
         $("#retirer").disabled= !estMonTour() || choix.pris.size ===0;
@@ -80,19 +107,36 @@ export function initpartie(){
             clearTimeout(finAlerte);
             finAlerte = setTimeout(()=>{$(".alert").hidden = true;},3000);
         }
+        diffuseretat(partie);
         nouveauTour();
     })
 $("#joker").addEventListener("click",()=>{if (!estMonTour())return;
-    if(utiliserjoker(partie)) dessiner();});
-$("#rejouer")?.addEventListener("click",demarrer);
+    if(utiliserjoker(partie)){
+        diffuseretat(partie);
+        dessiner();
+    };
+});
+//Relancer une partie mais seulement l'hote
+$("#rejouer")?.addEventListener("click",()=>{
+    if(monJoueur ===null || monJoueur===1 ) demarrer();});
+//ici c'est la reparation du fais qu'on ne voyais pas les modification lorsqu'on modifiais les paramettres de configuration du salon
+function afficherValeursConfig(){
+    form.querySelectorAll("[data-valeur]").forEach((balise)=>{
+        const champ = form.elements[balise.dataset.valeur];
+        if(champ) balise.textContent = champ.value +"";
+    });
+}
+form.addEventListener("input",afficherValeursConfig);
+afficherValeursConfig();
 //afficher la valeur mais a cote des curseurs respectivement
 form.addEventListener("submit",(e)=>{
     e.preventDefault();
     demarrer();
     location.hash = "#/jeu";
 });
-//ouverture de l'onglet jeu 
-const verifier = ()=>{if(location.hash ==="#/jeu" && !partie)demarrer();};
+//Empecher toute personne autre que l'hote de generer son plateau
+const verifier = ()=>{if(location.hash ==="#/jeu" && !partie && (monJoueur ==null || monJoueur ===1))demarrer();};
 window.addEventListener("hashchange",verifier);
 verifier();
+return{definirjoueur};
 }

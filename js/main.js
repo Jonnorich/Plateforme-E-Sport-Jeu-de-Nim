@@ -23,7 +23,7 @@ initFond(document.getElementById('fond'));
 
 // routeur : affiche la vue selon le hash de l'URL
 initRouter();
-initpartie();
+const apipartie = initpartie();
 //ouverture de la config du salon
 const boutonDesigner = document.getElementById('btn-design');
 boutonDesigner.addEventListener('click',()=>{location.hash = '#/salon';});
@@ -75,6 +75,7 @@ boutonCreer.addEventListener('click', async () => {
   
   try {
     const code = await creerSalon((role, total) => {
+      apipartie.definirjoueur(1);// le joueur hote est le joueur 1
       // Affichage côté hôte : nombre de joueurs connectés
       codeSalon.textContent = `Joueurs connectés : ${total}. Dernier arrivé : ${role}.`;
       //liste des joueurs online
@@ -83,6 +84,8 @@ boutonCreer.addEventListener('click', async () => {
       document.getElementById('liste-joueurs').appendChild(ligne);
 
     });
+    //Identifier host as player one (sorry to speak in english)
+    apipartie.definirjoueur(1);
     libelleCode.textContent = code;
     document.getElementById('salon-code').textContent = code;
     boutonDesigner.hidden = false;
@@ -113,8 +116,10 @@ boutonRejoindre.addEventListener('click', async () => {
 
   try {
     await rejoindreSalon(code, (role) => {
-      // Affichage côté joueur : le rôle reçu de l'hôte
-      statutRejoindre.textContent = `Connecté. Vous êtes ${role}.`;
+      apipartie.definirjoueur(role === 'adversaire' ? 2 : 0);// le joueur adversaire est le joueur 2, les spectateurs sont le joueur 0
+      // Message display until the redirection on #/jeu
+
+      statutRejoindre.textContent = role === 'adversaire'?'En attente de configuration...':'Connecte en tant que spectateur.En attente de configuration....';
     });
   } catch (erreur) {
     console.error(erreur);
