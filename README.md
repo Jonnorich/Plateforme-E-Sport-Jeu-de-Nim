@@ -99,7 +99,7 @@ GitHub : [github.com/Jonnorich](https://github.com/Jonnorich)
 
 - NGUEUTCHOUA MANIASSON manuel aurel , matricule 2425i128, INGE 3 ISI GitHub : [github.com/ngueutchoua-manuel](https://github.com/ngueutchoua-manuel)
 
--
+-MINN-TA'ANE MAINA Consty Dumas, matricule 2425I066, INGE 3 ISI Github : [https://github.com/constyminn-collab](https://github.com/constyminn-collab)
 
 -
 
