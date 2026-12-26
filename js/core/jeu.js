@@ -5,10 +5,15 @@ export function nouvellepartie(regles){
     for(let i = 0; i<regles.batonnets; i++) lignes[i%n]++;
     return{regles, lignes, mode:regles.mode, joueur:1, jokers:{1:regles.joker, 2: regles.joker }, jokerutilise:false, gagnant:null };
 }
+//minimum number of sticks to use the joker
+const minimumforJoker=(p)=>{
+    const plancher = p.regles.batonnets >10 ? 10:5;
+    return Math.max(plancher,p.regles.maxRetrait);
+};
 export const restants = (p) => p.lignes.reduce((s,n)=> s+n,0);
 //joker:implementation selon le nbre de sticts restants et je le rends disponible si personne ne l'as encore utiliser
 export const jokerdisponible = (p) =>
-    !p.gagnant && !p.jokerutilise && p.jokers[p.joueur]> 0 && restants(p)*100 <=p.regles.batonnets*p.regles.seuil;
+    !p.gagnant && !p.jokerutilise && p.jokers[p.joueur]> 0 && restants(p)>minimumforJoker(p); 
 
 export function utiliserjoker(p){
     if(!jokerdisponible(p))return false;
